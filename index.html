@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuhuh: the doorman for the apps you open too much</title>
+<meta name="description" content="Nuhuh is an Android app. When you open an app you use too much, a big night creature stands in front of it. Give him a good reason and he steps aside. Walk away and you keep a star. Try him here.">
+<meta name="theme-color" content="#040407">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vikramma27.github.io/nuhuh-app/">
+<link rel="canonical" href="https://vikramma27.github.io/nuhuh-app/">
+<meta property="og:title" content="Nuhuh: argue your way past him">
+<meta property="og:description" content="An AI doorman for Android who stands in front of the apps you open too much. Try talking your way past him.">
+<meta property="og:image" content="https://vikramma27.github.io/nuhuh-app/art/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A huge dark creature with two moon eyes stands in front of a glowing sun. Text: Nuhuh. Argue your way past him.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#visit">Skip the door, read about the app</a>
+
+<div class="stage" aria-hidden="true">
+  <img class="poster" src="art/poster.webp" alt="" width="900" height="1050" decoding="async" fetchpriority="high">
+  <canvas id="gl"></canvas>
+  <canvas id="ov"></canvas>
+</div>
+<div class="probe" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Nuhuh, back to the top">Nuhuh</a>
+  <a class="soon" href="#status">Coming to Google Play</a>
+</header>
+
+<main id="top">
+  <section class="door" id="door" data-scene="door" aria-labelledby="h-door">
+    <div class="intro">
+      <h1 id="h-door">The doorman for the apps you open too&nbsp;much.</h1>
+      <p class="lede">Nuhuh is an Android app. Open an app you use too much and he is standing in front of it. Give him a good reason and he steps aside. Walk away and you keep a star. <span class="try">He is right here. Try to get past him.</span></p>
+    </div>
+
+    <div class="talk" id="talk">
+      <p class="say" id="say">The feed. Again. What for?</p>
+      <p class="yours" id="yours"></p>
+      <div class="seen nojs-only">
+        <p><b>You:</b> Just five minutes.</p>
+        <p><b>Nuhuh:</b> “Just.” Small word. Long evenings.</p>
+        <p class="fine">Turn on JavaScript to argue with him yourself.</p>
+      </div>
+      <div class="controls" id="controls"></div>
+      <p class="fine js-only">These replies are written lines, not AI. In the app, an AI on your phone answers, and you can talk to him out loud.</p>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <a class="down" href="#visit">How a visit goes</a>
+  </section>
+
+  <section class="chap visit" id="visit" aria-labelledby="h-visit">
+    <h2 id="h-visit" class="kicker">How a visit goes</h2>
+    <article class="beat" data-scene="visit1">
+      <p class="num" aria-hidden="true">1</p>
+      <h3>You open the app. He is already there.</h3>
+      <p>He stands in front of its light, looks at you and asks what it is for. Every app you choose gets the same doorman.</p>
+    </article>
+    <article class="beat" data-scene="visit2">
+      <p class="num" aria-hidden="true">2</p>
+      <h3>Give him a reason.</h3>
+      <p>Talk, tap a ready answer, or type. A real reason moves him. “Just five minutes” makes him narrow his eyes. Two tries at most, then he decides.</p>
+      <p>He remembers. The plans you set and the excuses you give stay in his memory, so next time he can say “last time it was just checking”.</p>
+    </article>
+    <article class="beat" data-scene="visit3">
+      <p class="num" aria-hidden="true">3</p>
+      <h3>He prints you a receipt.</h3>
+      <p>What you said, what he said, how many minutes. Tear it to go in. Or walk away, and a star is punched out of it.</p>
+      <div class="slot sample"><article class="receipt still" aria-label="Example receipt">
+        <header><b>NUHUH</b><span>Night desk</span><span>No. 0087</span></header><p class="t">Tuesday, 23:47</p><hr>
+        <dl><dt>Door</dt><dd>The feed</dd><dt>You said</dt><dd>“My sister sent me something”</dd><dt>He said</dt><dd>“A person. Good. People are a reason.”</dd></dl>
+        <hr><div class="sum"><span>Let in for</span><b>10 min</b></div><hr>
+        <footer><div class="code" aria-hidden="true"></div><span>Tear to go in</span></footer>
+      </article></div>
+      <p>There is always a way in. Wait 20 seconds and the door opens anyway. Nothing is lost, and no streak breaks.</p>
+    </article>
+  </section>
+
+  <section class="chap urgent" id="urgent" data-scene="urgent" aria-labelledby="h-urgent">
+    <h2 id="h-urgent">Urgent always opens.</h2>
+    <p class="lead">Some things cannot wait, and he never argues with them.</p>
+    <ul class="three">
+      <li><b>Tap Urgent.</b> It sits beside the talk button on every visit. The app opens at once for 30 minutes, and he asks nothing. Three times a day; after that it still opens, in 20 seconds.</li>
+      <li><b>Say or type an emergency word.</b> Hospital, ambulance, accident. The door opens at once, with “Call 112” on the receipt.</li>
+      <li><b>If you sound like you might hurt yourself,</b> the joke stops. No eyes, no receipt. A plain screen: call 112, find a helpline, message someone, or carry on in. That visit is not saved.</li>
+    </ul>
+  </section>
+
+  <section class="chap cast" id="cast" data-scene="cast" aria-labelledby="h-cast">
+    <h2 id="h-cast">Eight who can stand at your door.</h2>
+    <p class="lead">Each has a voice of their own and leaves you something of their own after every visit. <b>Nuhuh and Aunty are free.</b> The other six come with the full version.</p>
+    <ul class="eight" id="eight">
+      <li data-who="nuhuh" style="--c:#ff6a48"><img class="bust" src="art/cast/nuhuh.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Nuhuh <span class="tag">Free</span></h3><p class="about">Nothing gets past him. Almost.</p><blockquote>“Nuh-uh. Just five minutes? I have heard of those.”</blockquote><button class="hear" type="button" data-voice="nuhuh" aria-pressed="false">Hear Nuhuh</button><p class="keep"><img src="art/items/nuhuh.webp" alt="" width="44" height="44" loading="lazy">Every visit, he prints you a receipt.</p></div></li>
+      <li data-who="aunty" style="--c:#ffb25a"><img class="bust" src="art/cast/aunty.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Aunty <span class="tag">Free</span></h3><p class="about">Feeds you first, asks later.</p><blockquote>“Beta. Phone again? Accha. Eat something first, then we talk.”</blockquote><button class="hear" type="button" data-voice="aunty" aria-pressed="false">Hear Aunty</button><p class="keep"><img src="art/items/aunty.webp" alt="" width="44" height="44" loading="lazy">Every visit, she packs you a tiffin.</p></div></li>
+      <li data-who="coach" style="--c:#63cf83"><img class="bust" src="art/cast/coach.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Coach <span class="tag full">Full</span></h3><p class="about">Loud, proud, believes in you.</p><blockquote>“You walked away twice today. That is form!”</blockquote><button class="hear" type="button" data-voice="coach" aria-pressed="false">Hear Coach</button><p class="keep"><img src="art/items/coach.webp" alt="" width="44" height="44" loading="lazy">Every visit, he holds up the board.</p></div></li>
+      <li data-who="monk" style="--c:#8ea6ff"><img class="bust" src="art/cast/monk.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Zen Monk <span class="tag full">Full</span></h3><p class="about">Calm. Annoyingly right.</p><blockquote>“The feed has no end. You do. Choose.”</blockquote><button class="hear" type="button" data-voice="monk" aria-pressed="false">Hear the Zen Monk</button><p class="keep"><img src="art/items/monk.webp" alt="" width="44" height="44" loading="lazy">Every visit, he draws you one circle.</p></div></li>
+      <li data-who="butler" style="--c:#c3d2ec"><img class="bust" src="art/cast/butler.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Butler <span class="tag full">Full</span></h3><p class="about">Terribly polite refusals.</p><blockquote>“I regret to say, the app is not receiving visitors.”</blockquote><button class="hear" type="button" data-voice="butler" aria-pressed="false">Hear the Butler</button><p class="keep"><img src="art/items/butler.webp" alt="" width="44" height="44" loading="lazy">Every visit, he brings a sealed letter.</p></div></li>
+      <li data-who="detective" style="--c:#e8b23f"><img class="bust" src="art/cast/detective.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Detective <span class="tag full">Full</span></h3><p class="about">Remembers every alibi.</p><blockquote>“I have heard that name before. Talk.”</blockquote><button class="hear" type="button" data-voice="detective" aria-pressed="false">Hear the Detective</button><p class="keep"><img src="art/items/detective.webp" alt="" width="44" height="44" loading="lazy">Every visit, he opens a case file.</p></div></li>
+      <li data-who="librarian" style="--c:#bd92ff"><img class="bust" src="art/cast/librarian.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Librarian <span class="tag full">Full</span></h3><p class="about">Minutes are a loan. Quietly.</p><blockquote>“Five minutes. On loan. Due back at eight fifty two.”</blockquote><button class="hear" type="button" data-voice="librarian" aria-pressed="false">Hear the Librarian</button><p class="keep"><img src="art/items/librarian.webp" alt="" width="44" height="44" loading="lazy">Every visit, she stamps your loan card.</p></div></li>
+      <li data-who="cat" style="--c:#ff86b4"><img class="bust" src="art/cast/cat.webp" alt="" width="120" height="134" loading="lazy"><div><h3>The Cat <span class="tag full">Full</span></h3><p class="about">Was asleep. Blames you.</p><blockquote>“I was sleeping. This had better be good.”</blockquote><button class="hear" type="button" data-voice="cat" aria-pressed="false">Hear the Cat</button><p class="keep"><img src="art/items/cat.webp" alt="" width="44" height="44" loading="lazy">Every visit, she knocks a glass off the ledge.</p></div></li>
+    </ul>
+    <p class="fine">Sound plays only when you tap. Voices are made with the open Chotu-TTS model. English only for now.</p>
+  </section>
+
+  <section class="chap sky" id="sky" data-scene="sky" aria-labelledby="h-sky">
+    <h2 id="h-sky">Your sky keeps the score.</h2>
+    <p class="lead">Every app he guards is a sun on your horizon. The more time you spend in it, the bigger it grows.</p>
+    <p>Every time you walk away, a star stays in your sky. <span id="yourstar" hidden>The bright one is yours, from the door a minute ago.</span> A week becomes a constellation, with seven moons for its nights.</p>
+    <div class="dial js-only">
+      <label for="hours">Hours a day in guarded apps</label>
+      <div class="dialrow"><input type="range" id="hours" min="0" max="6" step="0.5" value="1.5"><output for="hours" id="hoursout">1.5 h</output></div>
+      <p class="fine" id="hoursnote">Too much phone, and the sky gets so bright the stars wash out.</p>
+    </div>
+    <p>Stars are never taken away. There is no streak to break, and he never holds a visit against you.</p>
+  </section>
+
+  <section class="chap privacy" id="privacy" data-scene="read" aria-labelledby="h-privacy">
+    <h2 id="h-privacy">What stays on your phone.</h2>
+    <dl class="facts">
+      <dt>His AI</dt><dd>Runs on your phone. What you tell him, your receipts, your stars and what he remembers stay there. Some phones need a one-time download of the AI first. Phones that cannot run it get written lines instead, like this page.</dd>
+      <dt>Talking to him</dt><dd>Your phone’s own speech recognition hears you. On some phones it may use the network; the app tells you before the first time. Typing always works.</dd>
+      <dt>Backup</dt><dd>Optional. If you sign in, a backup goes to your own Google Drive, so a new phone gets everything back. You can leave out what you said.</dd>
+      <dt>Permissions</dt><dd>Two. Usage access, to know which app is opening and how long you spend in it. Display over other apps, so he can stand in front of it.</dd>
+      <dt>Adverts</dt><dd>None, on free or full.</dd>
+      <dt>This website</dt><dd>No cookies, no tracking, no sign-up. Everything on it loads from this site.</dd>
+    </dl>
+  </section>
+
+  <section class="chap plans" id="plans" data-scene="read" aria-labelledby="h-plans">
+    <h2 id="h-plans">Free, or full.</h2>
+    <p class="lead">Free guards one app, with no end date. Full guards your whole day.</p>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><td></td><th scope="col">Free</th><th scope="col">Full</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Apps guarded</th><td>1</td><td>No limit</td></tr>
+        <tr><th scope="row">Characters<small>Each with their own voice</small></th><td>2</td><td>8</td></tr>
+        <tr><th scope="row">Keepsakes<small>What a visit leaves you with</small></th><td>2</td><td>8</td></tr>
+        <tr><th scope="row">Weekly skies</th><td>This week</td><td>Every week</td></tr>
+        <tr><th scope="row">Guarded hours</th><td>Always on</td><td>Your own<small>Nights only, work days only</small></td></tr>
+        <tr><th scope="row">Talking to him</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Urgent way in</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Back on a new phone</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Adverts</th><td>None</td><td>None</td></tr>
+        <tr><th scope="row">Price</th><td>₹0</td><td>₹99 a month or ₹699 a year<small>After a 7-day free trial</small></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Planned prices for India. Google Play shows the real price before you pay anything, and you cancel there, any time.</p>
+  </section>
+
+  <section class="chap faq" id="faq" data-scene="read" aria-labelledby="h-faq">
+    <h2 id="h-faq">Fair questions.</h2>
+    <details><summary>When can I get it?</summary><p>Not yet. Nuhuh is not on Google Play yet. When it is, this page will link to it. There is no waiting list and nothing to sign up for.</p></details>
+    <details><summary>Which phones?</summary><p>Android phones with Android 10 or later. There is no iPhone version.</p></details>
+    <details><summary>Can I always get in?</summary><p>Yes. Urgent opens at once. Or wait 20 seconds and the door opens anyway. Nothing is lost.</p></details>
+    <details><summary>Does it need the internet?</summary><p>His AI runs on your phone. Some phones need a one-time download of the AI first. Speech recognition may use the network on some phones, and backup uses it if you turn backup on.</p></details>
+    <details><summary>Are his answers really AI?</summary><p>In the app, yes: an AI on your phone writes what he says, and his memory of your plans and excuses is worked out on the phone too. On this page they are written lines.</p></details>
+    <details><summary>Which languages?</summary><p>English only for now.</p></details>
+    <details><summary>How do I cancel the full version?</summary><p>In Google Play, under Payments and subscriptions. The app has a button that takes you there.</p></details>
+  </section>
+
+  <section class="chap status" id="status" data-scene="end" aria-labelledby="h-status">
+    <h2 id="h-status">Coming to Google Play.</h2>
+    <p class="lead">Nuhuh is not out yet. When it is, the link will be right here.</p>
+    <p>Until then, he is still standing at the top of this page.</p>
+    <p><a class="btn" href="#door">Go back to the door</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><b>Nuhuh</b>, an app for Android. Not on Google Play yet.</p>
+  <p>Type: Archivo, by the Archivo Project Authors, under the SIL Open Font License 1.1 (<a href="fonts/OFL.txt">licence</a>). Voices: made with Chotu-TTS v0.3 by KingNish, under the Apache License 2.0 (<a href="licences/Chotu-TTS-LICENSE.txt">licence</a>).</p>
+  <p>Every name, number and receipt on this page is an example.</p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
