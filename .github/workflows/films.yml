@@ -1,0 +1,44 @@
+# Draws the short Nuhuh films. The films' code arrives locked and the films leave locked. Only the owner can start this, by hand.
+name: Films
+
+on:
+  workflow_dispatch:
+    inputs:
+      films: { description: "a list like [\"a\",\"b\"]", required: true }
+
+permissions:
+  contents: write   # a draft release is only shown to those who may write. Nothing is written.
+
+jobs:
+  film:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(inputs.films) }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - name: Everything, quietly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS_KEY: ${{ secrets.TESTS_KEY }}
+          FILM: ${{ matrix.id }}
+        run: |
+          mkdir -p work out; cd work
+          gh release download tests -R "$GITHUB_REPOSITORY" -p films.gpg
+          printf %s "$TESTS_KEY" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 -d films.gpg 2> /dev/null | tar xz
+          rm films.gpg
+          ok=0; env -u TESTS_KEY -u GH_TOKEN bash film.sh "$FILM" ../out > ../out/run.txt 2>&1 || ok=$?
+          cd ..; tar cz -C out . | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o film.gpg 3< <(printf %s "$TESTS_KEY")
+          [ $ok = 0 ] && echo "done" || { echo "not done"; exit 1; }
+
+      - name: Locked result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ matrix.id }}
+          retention-days: 2
+          if-no-files-found: ignore
+          path: film.gpg
