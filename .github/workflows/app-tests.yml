@@ -1,0 +1,64 @@
+# Runs the Nuhuh app's own tests on a hidden Android phone. The app and its tests arrive locked, and the results leave locked.
+# Only the owner can start this, by hand. Nothing here runs for a pull request.
+name: App tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "Tests, one phone for each part between |"
+        required: true
+
+# A draft release is only shown to those who may write. Nothing is written.
+permissions:
+  contents: write
+
+env:
+  IMAGE: "system-images;android-36.1;google_apis;x86_64"
+
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: python3 -c 'import json,os; print("list="+json.dumps([p.strip() for p in os.environ["PARTS"].split("|") if p.strip()]))' >> "$GITHUB_OUTPUT"
+
+  phone:
+    needs: parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.parts.outputs.list) }}
+    steps:
+      - name: Everything, quietly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS_KEY: ${{ secrets.TESTS_KEY }}
+          PART: ${{ matrix.part }}
+        run: |
+          [ -n "$TESTS_KEY" ] || { echo "no key"; exit 1; }
+          mkdir -p ~/work ~/out ~/.android/avd; cd ~/work
+          gh release download tests -R "$GITHUB_REPOSITORY" -p tests.gpg
+          printf %s "$TESTS_KEY" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 -d tests.gpg 2> /dev/null | tar xz
+          rm tests.gpg
+          # Every line the tests print goes into the locked results. This page only learns whether they passed.
+          ok=0; bash run.sh > ~/out/run.txt 2>&1 || ok=$?
+          cp -r ~/nuhuh-bench/r04 ~/nuhuh-bench/history.txt ~/nuhuh-bench/emu5590.log ~/out/ 2> /dev/null || true
+          mkdir -p ~/out/pay; cp ~/nuhuh-bench/pay/*.png ~/out/pay/ 2> /dev/null || true
+          tar cz -C ~/out . | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o "$RUNNER_TEMP/results.gpg" 3< <(printf %s "$TESTS_KEY")
+          [ $ok = 0 ] && echo "passed" || { echo "not passed"; exit 1; }
+
+      - name: Locked results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ github.run_number }}-${{ strategy.job-index }}
+          retention-days: 3
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/results.gpg
