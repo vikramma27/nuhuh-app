@@ -11,6 +11,7 @@ export const MOODS = {
 // Optional per-character fields on fig.eyes (none set = Nuhuh's moons, unchanged):
 // tint: [centre, middle, rim] colours. pits: crater colour, or "" for a smooth eye. halo: "r,g,b" of the glow around it.
 // squint: extra top lid on the eye at screen right only. oval: width / height of the eye.
+// pupil: base width of a vertical slit pupil (0..1), its width follows the mood. ink: pupil colour.
 const MOON = ["#fffaf0", "#f4e5ca", "#ccb48c"];
 const S = 160, buf = document.createElement("canvas"); buf.width = buf.height = S; const b = buf.getContext("2d");
 function moon(m, side, E) {
@@ -19,6 +20,10 @@ function moon(m, side, E) {
   b.fillStyle = g; b.beginPath(); b.arc(0, 0, R, 0, 7); b.fill();
   b.globalCompositeOperation = "source-atop"; b.fillStyle = E.pits || "rgba(160,132,94,.17)";
   if (E.pits !== "") for (const [cx, cy, cr] of [[.35, -.2, .22], [-.25, .3, .28], [.2, .55, .14], [-.45, -.25, .13]]) { b.beginPath(); b.arc(cx * R * side, cy * R, cr * R, 0, 7); b.fill(); }
+  if (E.pupil) {      // a slit pupil: thin when stern, wide and round when surprised or fond. Under the lids, so they still close over it.
+    const d = Math.max(.12, Math.min(1, E.pupil - .35 * m.slope - .25 * m.top + .55 * Math.max(0, -m.slope) + (m.top < .02 && m.smile < .01 ? .62 : 0) + .4 * m.smile));
+    b.fillStyle = E.ink || "#15110a"; b.beginPath(); b.ellipse(0, 0, R * .5 * d, R * .88, 0, 0, 7); b.fill();
+    b.fillStyle = "rgba(255,255,250,.85)"; b.beginPath(); b.arc(-R * .30 * side, -R * .40, R * .11, 0, 7); b.fill(); }
   b.globalCompositeOperation = "destination-out"; b.fillStyle = "#000";
   const lid = Math.min(1.05, m.top + (side > 0 ? (E.squint || 0) * (1 - m.smile) * (m.top < 1 ? 1 : 0) : 0));
   const top = -R + 2 * R * lid, sl = m.slope * R * .55 * side, w = R * 1.3;

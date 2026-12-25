@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#visit">Skip the door, read about the app</a>
+<a class="skip" href="#visit">Skip the scenes, read about the app</a>
 
 <div class="stage" aria-hidden="true">
   <img class="poster" src="art/poster.webp" alt="" width="900" height="1050" decoding="async" fetchpriority="high">
@@ -31,17 +31,41 @@
   <canvas id="ov"></canvas>
 </div>
 <div class="probe" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="mark" href="#top" aria-label="Nuhuh, back to the top">Nuhuh</a>
-  <a class="soon" href="#status">Coming to Google Play</a>
+  <a class="mark" href="#title" aria-label="Nuhuh, back to the top">Nuhuh</a>
+  <a class="soon" href="#get">Get the app</a>
 </header>
 
 <main id="top">
+  <section class="title" id="title" data-scene="title" aria-labelledby="h-title">
+    <div class="pitch">
+      <h1 id="h-title">The doorman for the apps you open too&nbsp;much.</h1>
+      <p class="sub">An Android app. Free for one app.</p>
+    </div>
+    <p class="go"><a class="btn lit" href="#get">Get the app</a> <a class="btn" href="#door">Try to get past him</a></p>
+    <a class="down" href="#film">Scroll</a>
+  </section>
+
+  <section class="film" id="film" data-scene="film" aria-labelledby="h-film">
+    <div class="pin">
+      <h2 id="h-film" class="sr">One evening with your phone</h2>
+      <p class="clock" id="clock" aria-hidden="true">21:04</p>
+      <ol class="lines">
+        <li data-t="21:04">The evening is yours.</li>
+        <li data-t="21:09">One small light comes on.</li>
+        <li data-t="21:40">Then another. Then all of them.</li>
+        <li data-t="23:47">“Just five minutes,” you said.</li>
+        <li data-t="The next evening">Now somebody is standing there.</li>
+      </ol>
+    </div>
+  </section>
+
   <section class="door" id="door" data-scene="door" aria-labelledby="h-door">
     <div class="intro">
-      <h1 id="h-door">The doorman for the apps you open too&nbsp;much.</h1>
-      <p class="lede">Nuhuh is an Android app. Open an app you use too much and he is standing in front of it. Give him a good reason and he steps aside. Walk away and you keep a star. <span class="try">He is right here. Try to get past him.</span></p>
+      <h2 id="h-door">He is right here. Try to get past him.</h2>
+      <p class="lede">Open an app you use too much and he is standing in front of it. Give him a good reason and he steps aside. Walk away and you keep a star.</p>
     </div>
 
     <div class="talk" id="talk">
@@ -91,12 +115,13 @@
     <p class="lead">Some things cannot wait, and he never argues with them.</p>
     <ul class="three">
       <li><b>Tap Urgent.</b> It sits beside the talk button on every visit. The app opens at once for 30 minutes, and he asks nothing. Three times a day; after that it still opens, in 20 seconds.</li>
-      <li><b>Say or type an emergency word.</b> Hospital, ambulance, accident. The door opens at once, with “Call 112” on the receipt.</li>
-      <li><b>If you sound like you might hurt yourself,</b> the joke stops. No eyes, no receipt. A plain screen: call 112, find a helpline, message someone, or carry on in. That visit is not saved.</li>
+      <li><b>Say or type an emergency word.</b> Hospital, ambulance, accident. The door opens at once, and the emergency number of the country you are in is one tap away.</li>
+      <li><b>If you sound like you might hurt yourself,</b> the joke stops. No eyes, no receipt. A plain screen: call for help, find a helpline, message someone, or carry on in. That visit is not saved.</li>
     </ul>
   </section>
 
   <section class="chap cast" id="cast" data-scene="cast" aria-labelledby="h-cast">
+    <div class="pin">
     <h2 id="h-cast">Eight who can stand at your door.</h2>
     <p class="lead">Each has a voice of their own and leaves you something of their own after every visit. <b>Nuhuh and Aunty are free.</b> The other six come with the full version.</p>
     <ul class="eight" id="eight">
@@ -109,7 +134,9 @@
       <li data-who="librarian" style="--c:#bd92ff"><img class="bust" src="art/cast/librarian.webp" alt="" width="120" height="134" loading="lazy"><div><h3>Librarian <span class="tag full">Full</span></h3><p class="about">Minutes are a loan. Quietly.</p><blockquote>“Five minutes. On loan. Due back at eight fifty two.”</blockquote><button class="hear" type="button" data-voice="librarian" aria-pressed="false">Hear the Librarian</button><p class="keep"><img src="art/items/librarian.webp" alt="" width="44" height="44" loading="lazy">Every visit, she stamps your loan card.</p></div></li>
       <li data-who="cat" style="--c:#ff86b4"><img class="bust" src="art/cast/cat.webp" alt="" width="120" height="134" loading="lazy"><div><h3>The Cat <span class="tag full">Full</span></h3><p class="about">Was asleep. Blames you.</p><blockquote>“I was sleeping. This had better be good.”</blockquote><button class="hear" type="button" data-voice="cat" aria-pressed="false">Hear the Cat</button><p class="keep"><img src="art/items/cat.webp" alt="" width="44" height="44" loading="lazy">Every visit, she knocks a glass off the ledge.</p></div></li>
     </ul>
+    <div class="rail" id="rail" role="group" aria-label="Choose a character"></div>
     <p class="fine">Sound plays only when you tap. Voices are made with the open Chotu-TTS model. English only for now.</p>
+    </div>
   </section>
 
   <section class="chap sky" id="sky" data-scene="sky" aria-labelledby="h-sky">
@@ -122,6 +149,25 @@
       <p class="fine" id="hoursnote">Too much phone, and the sky gets so bright the stars wash out.</p>
     </div>
     <p>Stars are never taken away. There is no streak to break, and he never holds a visit against you.</p>
+  </section>
+
+  <section class="chap more" id="more" data-scene="read" aria-labelledby="h-more">
+    <h2 id="h-more">Not only at the door.</h2>
+    <p class="lead">Your evenings are yours. He helps you plan them. No streaks, no guilt.</p>
+    <ul class="shots" tabindex="0" aria-label="Screens from the app">
+      <li><img src="art/app/sky.webp" alt="" width="480" height="1040" loading="lazy"><p>Focus time on. He stands at every guarded app until it is over.</p></li>
+      <li><img src="art/app/rather.webp" alt="" width="480" height="1040" loading="lazy"><p>What you would rather do, in your own words.</p></li>
+      <li><img src="art/app/friend.webp" alt="" width="480" height="1040" loading="lazy"><p>He opens up over time. It never goes down.</p></li>
+      <li><img src="art/app/plan.webp" alt="" width="480" height="1040" loading="lazy"><p>With Full: focus time that starts by itself.</p></li>
+    </ul>
+    <ul class="three">
+      <li><b>Focus time.</b> 25 to 90 minutes in which he stands at every app you gave him. A good reason still gets you in.</li>
+      <li><b>What you would rather do.</b> Up to five things in your own words. When you walk away, he reminds you of one.</li>
+      <li><b>Times a day.</b> Agree on how often you go in. After that he keeps it short. Urgent never counts.</li>
+      <li><b>Hold me to it.</b> Off until you want it. Then looser rules start tomorrow, and stricter ones at once.</li>
+      <li><b>Days off.</b> For a holiday or for being ill. He comes back by himself.</li>
+      <li><b>With Full:</b> focus time every week, one limit for several apps, and your own guarded hours.</li>
+    </ul>
   </section>
 
   <section class="chap privacy" id="privacy" data-scene="read" aria-labelledby="h-privacy">
@@ -147,7 +193,11 @@
         <tr><th scope="row">Characters<small>Each with their own voice</small></th><td>2</td><td>8</td></tr>
         <tr><th scope="row">Keepsakes<small>What a visit leaves you with</small></th><td>2</td><td>8</td></tr>
         <tr><th scope="row">Weekly skies</th><td>This week</td><td>Every week</td></tr>
-        <tr><th scope="row">Guarded hours</th><td>Always on</td><td>Your own<small>Nights only, work days only</small></td></tr>
+        <tr><th scope="row">Guarded hours</th><td>Always on</td><td>Your own<small>Nights, work days, or any hours you set</small></td></tr>
+        <tr><th scope="row">Focus time<small>25 to 90 minutes</small></th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Focus time every week<small>Starts by itself on your days</small></th><td>No</td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Together<small>One limit for several apps</small></th><td>No</td><td><span class="yes">Yes</span></td></tr>
+        <tr><th scope="row">Days off, times a day</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
         <tr><th scope="row">Talking to him</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
         <tr><th scope="row">Urgent way in</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
         <tr><th scope="row">Back on a new phone</th><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
@@ -155,30 +205,38 @@
         <tr><th scope="row">Price</th><td>₹0</td><td>₹99 a month or ₹999 a year<small>After a 7-day free trial</small></td></tr>
       </tbody>
     </table></div>
-    <p class="fine">Planned prices for India. Google Play shows the real price before you pay anything, and you cancel there, any time.</p>
+    <p class="fine">Planned prices for India. The full version cannot be bought yet. When it can, Google Play shows the real price before you pay anything, and you cancel there, any time.</p>
   </section>
 
   <section class="chap faq" id="faq" data-scene="read" aria-labelledby="h-faq">
     <h2 id="h-faq">Fair questions.</h2>
-    <details><summary>When can I get it?</summary><p>Not yet. Nuhuh is not on Google Play yet. When it is, this page will link to it. There is no waiting list and nothing to sign up for.</p></details>
+    <details><summary>When can I get it?</summary><p>Now, as an early version, <a href="#get">from this page</a>. Google Play comes later. There is no waiting list and nothing to sign up for.</p></details>
     <details><summary>Which phones?</summary><p>Android phones with Android 10 or later. There is no iPhone version.</p></details>
     <details><summary>Can I always get in?</summary><p>Yes. Urgent opens at once. Or wait 20 seconds and the door opens anyway. Nothing is lost.</p></details>
     <details><summary>Does it need the internet?</summary><p>His AI runs on your phone. Some phones need a one-time download of the AI first. Speech recognition may use the network on some phones, and backup uses it if you turn backup on.</p></details>
     <details><summary>Are his answers really AI?</summary><p>In the app, yes: an AI on your phone writes what he says, and his memory of your plans and excuses is worked out on the phone too. On this page they are written lines.</p></details>
     <details><summary>Which languages?</summary><p>English only for now.</p></details>
-    <details><summary>How do I cancel the full version?</summary><p>In Google Play, under Payments and subscriptions. The app has a button that takes you there.</p></details>
+    <details><summary>How do I cancel the full version?</summary><p>It cannot be bought yet. When it can, you cancel in Google Play, under Payments and subscriptions. The app has a button that takes you there.</p></details>
   </section>
 
-  <section class="chap status" id="status" data-scene="end" aria-labelledby="h-status">
-    <h2 id="h-status">Coming to Google Play.</h2>
-    <p class="lead">Nuhuh is not out yet. When it is, the link will be right here.</p>
-    <p>Until then, he is still standing at the top of this page.</p>
-    <p><a class="btn" href="#door">Go back to the door</a></p>
+  <section class="chap status get" id="get" data-scene="end" aria-labelledby="h-get">
+    <h2 id="h-get">Get the app.</h2>
+    <p class="lead">An early version, free of charge. Nuhuh is not on Google Play yet, so you install it from this page.</p>
+    <p>You get the free plan: he guards one app, with Nuhuh or Aunty at the door, and it has no end date. The full version cannot be bought yet.</p>
+    <p class="load"><a class="btn lit" href="https://github.com/vikramma27/nuhuh-app/releases/download/v0.4.1/Nuhuh-0.4.1-phone.apk">Download Nuhuh 0.4.1</a><span class="fine">Android 10 or later. 18 MB. For people aged 18 and over.</span></p>
+    <ol class="steps">
+      <li><b>Open the file.</b> Android asks whether your browser may install apps. Allow it, and switch it off again afterwards if you like.</li>
+      <li><b>Let Android check it.</b> For an app from outside Google Play it may warn you or offer a scan. Let it scan, then install.</li>
+      <li><b>Follow him.</b> He asks for two permissions. If Android greys one out, he shows you the way: App info, the three dots, “Allow restricted settings”.</li>
+    </ol>
+    <details><summary>It does not install</summary><p>Older phones and some tablets need <a href="https://github.com/vikramma27/nuhuh-app/releases/download/v0.4.1/Nuhuh-0.4.1-all-phones.apk">the file for all phones</a> (73 MB). In Brazil, Indonesia, Singapore and Thailand, Android may ask for more steps before it installs an app from outside a store. Work phones and family settings can forbid it.</p></details>
+    <details><summary>New versions</summary><p>They do not come by themselves. Look here now and then, and install the new file over the old one. Do not remove the old one first, or your stars go with it. The <a href="https://github.com/vikramma27/nuhuh-app/releases">download page</a> says what is new and has the checksums.</p></details>
+    <details><summary>Something is wrong</summary><p>An early version can have faults. Tell us on the <a href="https://github.com/vikramma27/nuhuh-app/issues">project page</a>. That page is public, so leave out anything personal.</p></details>
   </section>
 </main>
 
 <footer class="foot">
-  <p><b>Nuhuh</b>, an app for Android. Not on Google Play yet. <a href="privacy.html">Privacy policy</a></p>
+  <p><b>Nuhuh</b>, an app for Android. <a href="#get">Get the app</a>. Not on Google Play yet. <a href="privacy.html">Privacy policy</a></p>
   <p>Type: Archivo, by the Archivo Project Authors, under the SIL Open Font License 1.1 (<a href="fonts/OFL.txt">licence</a>). Voices: made with Chotu-TTS v0.3 by KingNish, under the Apache License 2.0 (<a href="licences/Chotu-TTS-LICENSE.txt">licence</a>).</p>
   <p>Every name, number and receipt on this page is an example.</p>
 </footer>
