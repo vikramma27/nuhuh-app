@@ -1,0 +1,38 @@
+# Builds the Nuhuh app. Its source arrives locked and the installer leaves locked and without a signature. The signing key is not here.
+# Only the owner can start this, by hand. Nothing here runs for a pull request.
+name: App build
+
+on:
+  workflow_dispatch:
+
+# A draft release is only shown to those who may write. Nothing is written.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Everything, quietly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS_KEY: ${{ secrets.TESTS_KEY }}
+        run: |
+          [ -n "$TESTS_KEY" ] || { echo "no key"; exit 1; }
+          mkdir -p ~/work ~/out; cd ~/work
+          gh release download tests -R "$GITHUB_REPOSITORY" -p source.gpg
+          printf %s "$TESTS_KEY" | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 0 -d source.gpg 2> /dev/null | tar xz
+          rm source.gpg
+          ok=0; env -u TESTS_KEY -u GH_TOKEN bash build.sh > ~/out/run.txt 2>&1 || ok=$?
+          tar cz -C ~/out . | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o "$RUNNER_TEMP/built.gpg" 3< <(printf %s "$TESTS_KEY")
+          [ $ok = 0 ] && echo "built" || { echo "not built"; exit 1; }
+
+      - name: Locked result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-${{ github.run_number }}
+          retention-days: 3
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/built.gpg
